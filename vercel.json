@@ -1,8 +1,12 @@
 {
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/research", "destination": "/research.html" },
+    { "source": "/media", "destination": "/media.html" },
+    { "source": "/enquiry", "destination": "/enquiry.html" },
+    { "source": "/specimen/:id", "destination": "/specimen/:id.html" },
     {
-      "source": "/((?!assets/|src/|sitemap\\.xml|robots\\.txt|og-image\\.jpg|logo\\.svg).*)",
+      "source": "/((?!assets/|src/|sitemap\\.xml|robots\\.txt|og-image\\.jpg|logo\\.svg|.*\\.html).*)",
       "destination": "/index.html"
     }
   ]
