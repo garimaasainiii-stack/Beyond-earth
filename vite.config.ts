@@ -264,7 +264,25 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
+const ALL_ARCHIVE_LINKS: { href: string; label: string }[] = [
+  { href: '/', label: 'Catalogue' },
+  { href: '/research', label: 'Research Monographs' },
+  { href: '/media', label: 'Watch & Listen' },
+  { href: '/enquiry', label: 'Partner & Enquire' },
+  { href: '/specimen/mars-jezero', label: 'Mars & Jezero Crater' },
+  { href: '/specimen/sagittarius-a', label: 'Sagittarius A*' },
+  { href: '/specimen/trappist-1e', label: 'TRAPPIST-1e' },
+  { href: '/specimen/andromeda-m31', label: 'Andromeda M31' },
+  { href: '/specimen/apollo-saturn-v', label: 'Saturn V' },
+  { href: '/specimen/orbital-eva-suit', label: 'Orbital EVA Suit' },
+];
+
 function buildFallbackMarkup(route: SeoRoute): string {
+  const isResearch = route.routePath === '/research';
+  const dateLine = isResearch
+    ? `<p style="color:#94a3b8;font-size:13px;margin-top:8px;">Published <time datetime="2026-12-01">December 1, 2026</time> · Updated <time datetime="2026-12-22">December 22, 2026</time></p>`
+    : `<p style="color:#94a3b8;font-size:13px;margin-top:8px;">Last updated <time datetime="2026-12-22">December 22, 2026</time></p>`;
+
   const sectionsHtml = route.sections
     .map(
       (section) => `
@@ -282,6 +300,10 @@ function buildFallbackMarkup(route: SeoRoute): string {
     )
     .join('\n            ');
 
+  const archiveNavHtml = ALL_ARCHIVE_LINKS.map(
+    (link) => `<a href="${escapeHtml(link.href)}" style="color:#94a3b8;text-decoration:none;margin-right:16px;">${escapeHtml(link.label)}</a>`,
+  ).join('\n          ');
+
   return `<header style="padding:16px 24px;border-bottom:1px solid #1e293b;background:#05070e;">
         <nav aria-label="Primary navigation" style="max-width:1280px;margin:0 auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
           <a href="/" style="color:#f1f5f9;font-weight:700;text-decoration:none;">BEYOND EARTH</a>
@@ -294,7 +316,14 @@ function buildFallbackMarkup(route: SeoRoute): string {
       <main style="max-width:1280px;margin:0 auto;padding:48px 24px;color:#f1f5f9;">
         <p style="color:#22d3ee;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(route.kicker)}</p>
         <h1 style="font-size:44px;line-height:1.1;margin:12px 0;">${escapeHtml(route.h1)}</h1>
+        ${dateLine}
         <p style="color:#cbd5e1;max-width:740px;line-height:1.65;">${escapeHtml(route.lead)}</p>${sectionsHtml}
+        <section style="margin-top:32px;">
+          <h2 style="font-size:22px;margin-bottom:8px;">Observatory Methodology &amp; Academic Access</h2>
+          <p style="color:#94a3b8;max-width:760px;line-height:1.65;">
+            Every dossier inside the BEYOND EARTH archive compiles peer-reviewed planetary measurements, telescope survey metadata, and mission milestone logs formatted for university classrooms, planetariums, and science communicators. Researchers and educators may request source citations, high-resolution imagery plates, and curriculum packets directly through our curatorial desk with no paywall or account requirement.
+          </p>
+        </section>
         <section style="margin-top:36px;">
           <h2 style="font-size:22px;margin-bottom:10px;">Continue Exploring</h2>
           <ul style="line-height:1.9;color:#cbd5e1;">
@@ -303,8 +332,56 @@ function buildFallbackMarkup(route: SeoRoute): string {
         </section>
       </main>
       <footer style="padding:24px;border-top:1px solid #1e293b;color:#94a3b8;font-size:13px;max-width:1280px;margin:0 auto;width:100%;">
-        <p>BEYOND EARTH — Explore the Universe, Discover the Unknown.</p>
+        <p style="margin-bottom:12px;">BEYOND EARTH — Explore the Universe, Discover the Unknown.</p>
+        <nav aria-label="Archive index" style="display:flex;flex-wrap:wrap;gap:8px 0;">
+          ${archiveNavHtml}
+        </nav>
       </footer>`;
+}
+
+function buildRouteJsonLd(route: SeoRoute, canonicalUrl: string): string {
+  if (route.routePath === '/research') {
+    return JSON.stringify(
+      {
+        '@context': 'https://schema.org',
+        '@type': 'ScholarlyArticle',
+        headline: route.h1,
+        description: route.description,
+        url: canonicalUrl,
+        mainEntityOfPage: canonicalUrl,
+        image: `${SITE_URL}/og-image.jpg`,
+        datePublished: '2026-12-01T00:00:00Z',
+        dateModified: '2026-12-22T00:00:00Z',
+        author: [
+          { '@type': 'Person', name: 'Dr. Elena Vance' },
+          { '@type': 'Person', name: 'Dr. Marcus Chen' },
+          { '@type': 'Person', name: 'Dr. Sara Al-Mansoor' },
+        ],
+        publisher: { '@id': `${SITE_URL}/#organization` },
+        inLanguage: 'en',
+      },
+      null,
+      2,
+    );
+  }
+
+  return JSON.stringify(
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: route.title,
+      headline: route.h1,
+      description: route.description,
+      url: canonicalUrl,
+      image: `${SITE_URL}/og-image.jpg`,
+      dateModified: '2026-12-22T00:00:00Z',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      inLanguage: 'en',
+    },
+    null,
+    2,
+  );
 }
 
 export default defineConfig(() => {
@@ -347,9 +424,6 @@ export default defineConfig(() => {
           }
           const baseHtml = fs.readFileSync(baseIndexPath, 'utf8');
           const rootOpenTag = '<div id="root" class="min-h-screen flex flex-col">';
-          const rootStart = baseHtml.indexOf(rootOpenTag);
-          const bodyCloseIndex = baseHtml.lastIndexOf('</body>');
-          const rootEnd = baseHtml.lastIndexOf('</div>', bodyCloseIndex);
 
           for (const route of SEO_ROUTES) {
             const canonicalUrl = `${SITE_URL}${route.routePath}`;
@@ -386,12 +460,21 @@ export default defineConfig(() => {
               /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/,
               `<meta name="twitter:description" content="${escapedDesc}" />`,
             );
-            html = html.replace(
-              /"@id": "https:\/\/beyond-earth-black\.vercel\.app\/#website"/,
-              `"@id": "https://beyond-earth-black.vercel.app/#website"`,
-            );
 
-            if (rootStart !== -1 && rootEnd !== -1) {
+            const extraMetaTags =
+              route.routePath === '/research'
+                ? `    <meta property="article:published_time" content="2026-12-01T00:00:00Z" />\n    <meta property="article:modified_time" content="2026-12-22T00:00:00Z" />\n`
+                : '';
+            const routeSchemaScript = `${extraMetaTags}    <script type="application/ld+json">\n${buildRouteJsonLd(route, canonicalUrl)}\n    </script>\n  </head>`;
+            html = html.replace('</head>', routeSchemaScript);
+
+            // IMPORTANT: compute root div indices on the mutated `html`, never `baseHtml`,
+            // so earlier <head> replacements cannot shift indices and slice mid-tag.
+            const rootStart = html.indexOf(rootOpenTag);
+            const bodyCloseIndex = html.lastIndexOf('</body>');
+            const rootEnd = html.lastIndexOf('</div>', bodyCloseIndex);
+
+            if (rootStart !== -1 && rootEnd !== -1 && rootEnd > rootStart + rootOpenTag.length) {
               html =
                 html.slice(0, rootStart + rootOpenTag.length) +
                 `\n      ${buildFallbackMarkup(route)}\n    ` +

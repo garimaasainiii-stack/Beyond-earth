@@ -149,9 +149,18 @@ export function ResearchView({
               <span className="font-mono text-[12px] leading-[16px] tracking-[0.06em] text-primary uppercase">
                 {activeMonograph.kicker}
               </span>
-              <span className="font-mono text-[12px] leading-[16px] tracking-[0.06em] text-on-surface-variant uppercase tabular-nums">
+              <time
+                dateTime={
+                  activeMonograph.id === 'black-holes'
+                    ? '2026-12-01'
+                    : activeMonograph.id === 'extraterrestrial-life'
+                      ? '2026-11-01'
+                      : '2026-10-01'
+                }
+                className="font-mono text-[12px] leading-[16px] tracking-[0.06em] text-on-surface-variant uppercase tabular-nums"
+              >
                 {activeMonograph.publishedDate}
-              </span>
+              </time>
             </div>
 
             <h2 className="font-headline text-[26px] sm:text-[34px] leading-[1.18] tracking-[-0.015em] font-bold text-on-surface text-balance">
