@@ -7,15 +7,68 @@
     <title>BEYOND EARTH — Space Archive &amp; Discovery Hub</title>
     <meta
       name="description"
-      content="Space Archive &amp; Discovery Hub — Explore planetary specimen dossiers, peer-reviewed research monographs, cosmic media briefings, and curatorial partnerships."
+      content="Explore planetary specimen dossiers, peer-reviewed research monographs, cosmic documentaries, and curatorial partnerships at BEYOND EARTH."
     />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="canonical" href="https://beyond-earth-black.vercel.app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BEYOND EARTH" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://beyond-earth-black.vercel.app/" />
     <meta property="og:title" content="BEYOND EARTH — Space Archive &amp; Discovery Hub" />
     <meta
       property="og:description"
-      content="Space Archive &amp; Discovery Hub — Explore planetary specimen dossiers, peer-reviewed research monographs, cosmic media briefings, and curatorial partnerships."
+      content="Explore planetary specimen dossiers, peer-reviewed research monographs, cosmic documentaries, and curatorial partnerships at BEYOND EARTH."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://beyond-earth-black.vercel.app/og-image.jpg" />
+    <meta property="og:image:alt" content="Orbital reconnaissance survey view of Mars and Jezero Crater" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="BEYOND EARTH — Space Archive &amp; Discovery Hub" />
+    <meta
+      name="twitter:description"
+      content="Explore planetary specimen dossiers, peer-reviewed research monographs, cosmic documentaries, and curatorial partnerships at BEYOND EARTH."
+    />
+    <meta name="twitter:image" content="https://beyond-earth-black.vercel.app/og-image.jpg" />
+    <meta name="twitter:image:alt" content="Orbital reconnaissance survey view of Mars and Jezero Crater" />
+
+    <!-- Structured Data: Organization & WebSite -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://beyond-earth-black.vercel.app/#organization",
+            "name": "BEYOND EARTH",
+            "url": "https://beyond-earth-black.vercel.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://beyond-earth-black.vercel.app/logo.svg",
+              "width": 64,
+              "height": 64
+            },
+            "description": "BEYOND EARTH is a space archive and discovery hub curating planetary specimen dossiers, peer-reviewed astrophysics and astrobiology monographs, documentaries, and educational partnerships."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://beyond-earth-black.vercel.app/#website",
+            "url": "https://beyond-earth-black.vercel.app/",
+            "name": "BEYOND EARTH — Space Archive & Discovery Hub",
+            "description": "Explore planetary specimen dossiers, peer-reviewed research monographs, cosmic media briefings, and curatorial partnerships.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://beyond-earth-black.vercel.app/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,7 +77,50 @@
     />
   </head>
   <body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col selection:bg-primary/25 selection:text-primary">
-    <div id="root" class="min-h-screen flex flex-col"></div>
+    <div id="root" class="min-h-screen flex flex-col">
+      <!-- Static semantic content replaced seamlessly on React mount for non-JS crawlers -->
+      <header style="padding:16px 24px;border-bottom:1px solid #1e293b;background:#05070e;">
+        <nav aria-label="Primary navigation" style="max-width:1280px;margin:0 auto;display:flex;gap:24px;align-items:center;flex-wrap:wrap;">
+          <a href="/" style="color:#f1f5f9;font-weight:700;text-decoration:none;">BEYOND EARTH</a>
+          <a href="/" style="color:#22d3ee;text-decoration:none;">Catalogue</a>
+          <a href="/research" style="color:#94a3b8;text-decoration:none;">Research</a>
+          <a href="/media" style="color:#94a3b8;text-decoration:none;">Watch &amp; Listen</a>
+          <a href="/enquiry" style="color:#94a3b8;text-decoration:none;">Partner &amp; Enquire</a>
+        </nav>
+      </header>
+      <main style="max-width:1280px;margin:0 auto;padding:48px 24px;color:#f1f5f9;">
+        <p style="color:#22d3ee;font-size:12px;letter-spacing:0.06em;text-transform:uppercase;">Archive &amp; Discovery Hub</p>
+        <h1 style="font-size:44px;line-height:1.1;margin:12px 0;">Explore the Universe, Discover the Unknown</h1>
+        <p style="color:#94a3b8;max-width:720px;line-height:1.6;">
+          BEYOND EARTH is a curated observatory archive dedicated to planetary science, astrophysics, and human spaceflight. Researchers, educators, science museums, and curious readers can inspect verified telemetry dossiers, read peer-reviewed monographs, explore original space documentaries and scientist interviews, and request classroom or institutional partnerships directly through our curatorial desk.
+        </p>
+
+        <section style="margin-top:40px;">
+          <h2 style="font-size:24px;margin-bottom:12px;">Planetary, Astrophysical &amp; Mission Dossiers</h2>
+          <p style="color:#94a3b8;max-width:760px;line-height:1.6;">
+            Browse six verified specimen records covering terrestrial planets, supermassive black holes, temperate exoplanets, Local Group galaxies, and historic orbital hardware:
+          </p>
+          <ul style="line-height:1.9;color:#cbd5e1;">
+            <li><a href="/specimen/mars-jezero" style="color:#22d3ee;">Mars &amp; Jezero Crater</a> — Orbital survey of the 45-kilometer ancient lacustrine basin explored by Perseverance and MOXIE at 1.52 AU.</li>
+            <li><a href="/specimen/sagittarius-a" style="color:#22d3ee;">Sagittarius A* Event Horizon</a> — Relativistic accretion flow and polarimetric VLBI imaging of the Milky Way central supermassive black hole (4.15 million solar masses).</li>
+            <li><a href="/specimen/trappist-1e" style="color:#22d3ee;">TRAPPIST-1e &amp; Ocean Worlds</a> — Habitable-zone rocky exoplanet transit spectroscopy compared against subsurface ocean telemetry on Europa.</li>
+            <li><a href="/specimen/andromeda-m31" style="color:#22d3ee;">Andromeda Galaxy (M31)</a> — Panchromatic survey spanning 152,000 light-years across the largest spiral galaxy in the Local Group.</li>
+            <li><a href="/specimen/apollo-saturn-v" style="color:#22d3ee;">Saturn V Launch Architecture</a> — Three-stage super heavy-lift rocket delivering 35.1 meganewtons of sea-level thrust for Apollo 11 trans-lunar injection.</li>
+            <li><a href="/specimen/orbital-eva-suit" style="color:#22d3ee;">Orbital EVA Command Suit</a> — Self-contained extravehicular mobility unit engineered for spacewalks across extreme orbital temperatures.</li>
+          </ul>
+        </section>
+
+        <section style="margin-top:36px;">
+          <h2 style="font-size:24px;margin-bottom:12px;">Research Monographs, Media &amp; Partnerships</h2>
+          <p style="color:#94a3b8;max-width:760px;line-height:1.6;">
+            Read long-form dispatches on black hole information physics, atmospheric biosignatures, and future Mars habitats in the <a href="/research" style="color:#22d3ee;">Research Monographs</a> archive. Stream 4K documentaries, listen to mission scientist interviews, and test your knowledge in the <a href="/media" style="color:#22d3ee;">Watch &amp; Listen</a> media hub. Educators, universities, broadcasters, and sponsors can connect directly through the <a href="/enquiry" style="color:#22d3ee;">Partner &amp; Enquiry Hub</a> with a 2-business-day response window.
+          </p>
+        </section>
+      </main>
+      <footer style="padding:24px;border-top:1px solid #1e293b;color:#94a3b8;font-size:13px;max-width:1280px;margin:0 auto;width:100%;">
+        <p>BEYOND EARTH — Explore the Universe, Discover the Unknown.</p>
+      </footer>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

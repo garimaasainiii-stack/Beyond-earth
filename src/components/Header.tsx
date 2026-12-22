@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { MouseEvent, useState } from 'react';
 import { ArrowDown, Menu, Orbit, X } from 'lucide-react';
 import { AppRoute } from '../types/space';
 
@@ -6,6 +6,14 @@ interface HeaderProps {
   activeRoute: AppRoute;
   onNavigate: (route: AppRoute) => void;
 }
+
+const ROUTE_PATHS: Record<AppRoute, string> = {
+  catalogue: '/',
+  specimen: '/specimen/mars-jezero',
+  research: '/research',
+  media: '/media',
+  enquiry: '/enquiry',
+};
 
 const NAV_ITEMS: { route: AppRoute; label: string }[] = [
   { route: 'catalogue', label: 'Catalogue' },
@@ -22,7 +30,11 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
     return activeRoute === route;
   };
 
-  const handleLinkClick = (route: AppRoute) => {
+  const handleLinkClick = (e: MouseEvent<HTMLAnchorElement>, route: AppRoute) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
     onNavigate(route);
     setMobileMenuOpen(false);
   };
@@ -31,26 +43,26 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
     <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
       <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
-        <button
-          type="button"
-          onClick={() => handleLinkClick('catalogue')}
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, 'catalogue')}
           className="inline-flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm cursor-pointer"
         >
           <Orbit className="w-6 h-6 text-primary shrink-0" aria-hidden="true" />
           <span className="font-headline text-[18px] leading-none font-semibold text-on-surface tracking-tight whitespace-nowrap shrink-0">
             BEYOND EARTH
           </span>
-        </button>
+        </a>
 
         {/* Zone 2: 4 Single-Line Nav Links */}
         <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.route);
             return (
-              <button
+              <a
                 key={item.route}
-                type="button"
-                onClick={() => handleLinkClick(item.route)}
+                href={ROUTE_PATHS[item.route]}
+                onClick={(e) => handleLinkClick(e, item.route)}
                 className={`font-label text-[13px] leading-[18px] tracking-[0.04em] font-semibold py-1 whitespace-nowrap shrink-0 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   active
                     ? 'text-primary border-b-2 border-primary'
@@ -58,21 +70,21 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
         </nav>
 
         {/* Zone 3: 1 Primary CTA Action */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => handleLinkClick('enquiry')}
+          <a
+            href="/enquiry"
+            onClick={(e) => handleLinkClick(e, 'enquiry')}
             className="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2 bg-primary text-on-primary rounded-[6px] border border-primary font-label text-[13px] leading-[18px] tracking-[0.04em] font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-primary-container cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <ArrowDown className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Partner &amp; Enquire</span>
-          </button>
+          </a>
 
           <button
             type="button"
@@ -92,10 +104,10 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
           {NAV_ITEMS.map((item) => {
             const active = isNavActive(item.route);
             return (
-              <button
+              <a
                 key={item.route}
-                type="button"
-                onClick={() => handleLinkClick(item.route)}
+                href={ROUTE_PATHS[item.route]}
+                onClick={(e) => handleLinkClick(e, item.route)}
                 className={`text-left px-3 py-2.5 rounded-[6px] font-label text-[13px] font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   active
                     ? 'bg-surface-container text-primary'
@@ -103,17 +115,17 @@ export function Header({ activeRoute, onNavigate }: HeaderProps) {
                 }`}
               >
                 {item.label}
-              </button>
+              </a>
             );
           })}
-          <button
-            type="button"
-            onClick={() => handleLinkClick('enquiry')}
+          <a
+            href="/enquiry"
+            onClick={(e) => handleLinkClick(e, 'enquiry')}
             className="mt-2 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-on-primary rounded-[6px] font-label text-[13px] font-semibold whitespace-nowrap cursor-pointer"
           >
             <ArrowDown className="w-4 h-4" aria-hidden="true" />
             <span>Partner &amp; Enquire</span>
-          </button>
+          </a>
         </div>
       )}
     </header>

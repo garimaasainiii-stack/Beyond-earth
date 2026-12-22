@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="BEYOND EARTH logo">
+  <rect width="64" height="64" rx="12" fill="#05070e" />
+  <circle cx="32" cy="32" r="20" fill="none" stroke="#22d3ee" stroke-width="3" />
+  <ellipse cx="32" cy="32" rx="26" ry="10" transform="rotate(-28 32 32)" fill="none" stroke="#a78bfa" stroke-width="2.5" />
+  <circle cx="32" cy="32" r="6" fill="#22d3ee" />
+</svg>

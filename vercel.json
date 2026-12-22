@@ -1,0 +1,9 @@
+{
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/((?!assets/|src/|sitemap\\.xml|robots\\.txt|og-image\\.jpg|logo\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

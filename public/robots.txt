@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ais-pre-b2v547grdfskugxc6qdfg6-827494075893.asia-east1.run.app/sitemap.xml
+Sitemap: https://beyond-earth-black.vercel.app/sitemap.xml
